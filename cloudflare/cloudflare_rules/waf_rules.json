@@ -3,10 +3,257 @@
     "description": "",
     "id": "3d79da9812e44c449dde54903717be8a",
     "kind": "zone",
-    "last_updated": "2025-05-20T10:09:27.585167Z",
+    "last_updated": "2026-09-15T09:53:25.82623Z",
     "name": "default",
     "phase": "http_request_firewall_custom",
     "rules": [
+      {
+        "action": "skip",
+        "action_parameters": {
+          "phases": [
+            "http_request_sbfm"
+          ],
+          "ruleset": "current"
+        },
+        "description": "Allow GoogleBot through Managed Challenge",
+        "enabled": true,
+        "expression": "(http.user_agent contains \"Googlebot\")",
+        "id": "9007aafb3e4d4d65b20c51f269bab4af",
+        "last_updated": "2026-09-15T09:53:25.82623Z",
+        "logging": {
+          "enabled": true
+        },
+        "ref": "9007aafb3e4d4d65b20c51f269bab4af",
+        "version": "2"
+      },
+      {
+        "action": "skip",
+        "action_parameters": {
+          "phases": [
+            "http_request_sbfm"
+          ],
+          "ruleset": "current"
+        },
+        "description": "Permit EZProxy users",
+        "enabled": true,
+        "expression": "ip.src in $doaj_ezproxy_allow",
+        "id": "d23bbbb150de4044afd9f7cb47552379",
+        "last_updated": "2026-09-15T09:53:04.556766Z",
+        "logging": {
+          "enabled": true
+        },
+        "ref": "d23bbbb150de4044afd9f7cb47552379",
+        "version": "2"
+      },
+      {
+        "action": "managed_challenge",
+        "description": "Interactive Challenge Paths",
+        "enabled": true,
+        "expression": "(starts_with(http.request.uri.path, \"/search\")) or (starts_with(http.request.uri.path, \"/article\")) or (starts_with(http.request.uri.path, \"/toc\")) or (http.request.uri.path eq \"/\")",
+        "id": "0dcd0277e1654aa8b63477f2920b290c",
+        "last_updated": "2026-09-01T09:35:20.026955Z",
+        "ref": "0dcd0277e1654aa8b63477f2920b290c",
+        "version": "4"
+      },
+      {
+        "action": "skip",
+        "action_parameters": {
+          "products": [
+            "securityLevel"
+          ]
+        },
+        "description": "Skip /csv in UAM",
+        "enabled": false,
+        "expression": "(starts_with(http.request.uri.path, \"/csv\"))",
+        "id": "80461801fac24f50b21b3f2317443a73",
+        "last_updated": "2026-06-24T11:32:58.626281Z",
+        "logging": {
+          "enabled": true
+        },
+        "ref": "80461801fac24f50b21b3f2317443a73",
+        "version": "2"
+      },
+      {
+        "action": "skip",
+        "action_parameters": {
+          "products": [
+            "securityLevel"
+          ]
+        },
+        "description": "Skip oai for security level IUAM",
+        "enabled": false,
+        "expression": "(starts_with(http.request.uri.path, \"/oai\"))",
+        "id": "057d6089426e4f3ea83c74fa4da5b8ad",
+        "last_updated": "2026-06-24T11:32:54.354522Z",
+        "logging": {
+          "enabled": true
+        },
+        "ref": "057d6089426e4f3ea83c74fa4da5b8ad",
+        "version": "4"
+      },
+      {
+        "action": "skip",
+        "action_parameters": {
+          "products": [
+            "securityLevel"
+          ]
+        },
+        "description": "Skip api for security level IUAM",
+        "enabled": false,
+        "expression": "(starts_with(http.request.uri.path, \"/api\"))",
+        "id": "90e2a6418bd349f1adcf6da7a7029a48",
+        "last_updated": "2026-06-24T11:32:49.571599Z",
+        "logging": {
+          "enabled": true
+        },
+        "ref": "90e2a6418bd349f1adcf6da7a7029a48",
+        "version": "4"
+      },
+      {
+        "action": "skip",
+        "action_parameters": {
+          "products": [
+            "securityLevel"
+          ]
+        },
+        "description": "Skip atom for security level IUAM",
+        "enabled": false,
+        "expression": "(starts_with(http.request.uri.path, \"/atom\"))",
+        "id": "fdb0801a57d24264975c98c70877ebb1",
+        "last_updated": "2026-06-24T11:32:43.614668Z",
+        "logging": {
+          "enabled": true
+        },
+        "ref": "fdb0801a57d24264975c98c70877ebb1",
+        "version": "2"
+      },
+      {
+        "action": "skip",
+        "action_parameters": {
+          "products": [
+            "securityLevel"
+          ]
+        },
+        "description": "Skip JCT for security level IUAM",
+        "enabled": false,
+        "expression": "(starts_with(http.request.uri.path, \"/jct\"))",
+        "id": "08d9b91eab894fc2b45c72cf97a0e01f",
+        "last_updated": "2026-06-24T11:32:39.545525Z",
+        "logging": {
+          "enabled": true
+        },
+        "ref": "08d9b91eab894fc2b45c72cf97a0e01f",
+        "version": "2"
+      },
+      {
+        "action": "skip",
+        "action_parameters": {
+          "products": [
+            "securityLevel",
+            "hot"
+          ]
+        },
+        "description": "Skip QUERY for security level IUAM",
+        "enabled": false,
+        "expression": "(starts_with(http.request.uri.path, \"/query\"))",
+        "id": "7ca141559bee4183a36dd8f0670f6365",
+        "last_updated": "2026-06-24T11:32:35.967468Z",
+        "logging": {
+          "enabled": true
+        },
+        "ref": "7ca141559bee4183a36dd8f0670f6365",
+        "version": "2"
+      },
+      {
+        "action": "skip",
+        "action_parameters": {
+          "products": [
+            "securityLevel"
+          ]
+        },
+        "description": "Skip STATUS for security level IUAM",
+        "enabled": false,
+        "expression": "(starts_with(http.request.uri.path, \"/_status\"))",
+        "id": "74acb1891c194c1f8b2353329fb3408f",
+        "last_updated": "2026-06-24T11:32:29.7323Z",
+        "logging": {
+          "enabled": true
+        },
+        "ref": "74acb1891c194c1f8b2353329fb3408f",
+        "version": "2"
+      },
+      {
+        "action": "skip",
+        "action_parameters": {
+          "products": [
+            "securityLevel"
+          ]
+        },
+        "description": "Skip OPENURL for security level IUAM",
+        "enabled": false,
+        "expression": "(starts_with(http.request.uri.path, \"/openurl\"))",
+        "id": "f8ab27aa2d124240bb498fd410d720eb",
+        "last_updated": "2026-06-24T11:32:25.90751Z",
+        "logging": {
+          "enabled": true
+        },
+        "ref": "f8ab27aa2d124240bb498fd410d720eb",
+        "version": "2"
+      },
+      {
+        "action": "skip",
+        "action_parameters": {
+          "products": [
+            "securityLevel"
+          ]
+        },
+        "description": "Skip PUBLISHER from UAM",
+        "enabled": false,
+        "expression": "(starts_with(http.request.uri.path, \"/publisher\"))",
+        "id": "c8fa05a7e3584380a7fc63ff38de9400",
+        "last_updated": "2026-06-19T15:23:46.360408Z",
+        "logging": {
+          "enabled": true
+        },
+        "ref": "c8fa05a7e3584380a7fc63ff38de9400",
+        "version": "2"
+      },
+      {
+        "action": "skip",
+        "action_parameters": {
+          "products": [
+            "securityLevel"
+          ]
+        },
+        "description": "Skip ADMIN from UAM",
+        "enabled": false,
+        "expression": "(starts_with(http.request.uri.path, \"/admin\"))",
+        "id": "766dff2dcd65477586d423c549234de4",
+        "last_updated": "2026-06-19T15:23:50.637965Z",
+        "logging": {
+          "enabled": true
+        },
+        "ref": "766dff2dcd65477586d423c549234de4",
+        "version": "2"
+      },
+      {
+        "action": "skip",
+        "action_parameters": {
+          "products": [
+            "securityLevel"
+          ]
+        },
+        "description": "Skip EDITOR from UAM",
+        "enabled": false,
+        "expression": "(starts_with(http.request.uri.path, \"/editor\"))",
+        "id": "937a6be3052b438096bf98657e4ebf8d",
+        "last_updated": "2026-06-19T15:23:53.864787Z",
+        "logging": {
+          "enabled": true
+        },
+        "ref": "937a6be3052b438096bf98657e4ebf8d",
+        "version": "2"
+      },
       {
         "action": "skip",
         "action_parameters": {
@@ -24,10 +271,28 @@
         },
         "ref": "b47819cd21af43f09d0d9b972755b749",
         "version": "1"
+      },
+      {
+        "action": "skip",
+        "action_parameters": {
+          "products": [
+            "securityLevel"
+          ]
+        },
+        "description": "Skip /admin/status for security level IUAM",
+        "enabled": true,
+        "expression": "(starts_with(http.request.uri.path, \"/admin/status\"))",
+        "id": "ac8ac69acf6c4daa861a0056b801dcaf",
+        "last_updated": "2026-06-17T18:07:10.272567Z",
+        "logging": {
+          "enabled": true
+        },
+        "ref": "ac8ac69acf6c4daa861a0056b801dcaf",
+        "version": "1"
       }
     ],
     "source": "firewall_custom",
-    "version": "1"
+    "version": "39"
   },
   "success": true,
   "errors": [],

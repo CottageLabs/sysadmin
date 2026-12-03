@@ -168,6 +168,18 @@
         mode: '0644'
       when: "'app-readonly' in group_names"
 
+    # Crossref XML uploads are validated only on the background server (/publisher/uploadfile is routed there, and
+    # the ingest task runs there), so only it compiles the Crossref schemas at startup; elsewhere they load on first use
+    - name: Create instance config file for the background server
+      ansible.builtin.copy:
+        dest: "{{ destination }}/instance.cfg"
+        content: |
+          CROSSREF_SCHEMA_PRELOAD = True
+        owner: "{{ ansible_user }}"
+        group: "{{ ansible_user }}"
+        mode: '0644'
+      when: "'background' in group_names"
+
     - name: Copy analytics logrotate config file
       become: true
       command: cp {{ destination }}/deploy/logrotate/doaj-analytics /etc/logrotate.d/doaj-analytics
