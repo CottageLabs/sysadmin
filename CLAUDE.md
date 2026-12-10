@@ -13,7 +13,6 @@ This is a sysadmin repository for Cottage Labs containing Ansible playbooks, con
   - `ott/` - Organization-specific playbooks and upgrades
 - `cloud-init_userdata/` - Cloud-init configuration files for server initialization
 - `digitalocean_cli/` - DigitalOcean CLI utilities (placeholder)
-- `docs/` - Documentation
 - `doaj` - Symlink to ansible/ directory
 
 ## Key Infrastructure Components
